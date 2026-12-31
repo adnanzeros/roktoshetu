@@ -1,3 +1,6 @@
+
+
+
 const pairs = `Donation requests=রক্তের অনুরোধ|Login=লগইন|Funding=তহবিল|Dashboard=ড্যাশবোর্ড|Logout=লগআউট
 You are my brother, you are my sister. Blood binds us.=তুমি আমার ভাই, তুমি আমার বোন, রক্ত দিয়ে জুড়ি মন।
 Find a donor in your upazila, or become one.=তোমার উপজেলায় রক্তদাতা খোঁজো, অথবা নিজেই হও।
