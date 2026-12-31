@@ -160,3 +160,17 @@ main.wrap:has(> form.form) > form.form { max-width:none; box-shadow:0 30px 60px 
 /* keep footer at the bottom on short pages */
 body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
 body > .foot { margin-top:auto; }
+
+/* blood loader and 404 */
+.blood-load { display:grid; justify-items:center; gap:1.5rem; padding:4rem 1rem; margin:auto; font-weight:700; color:var(--red); }
+.blood-drop { position:relative; width:56px; height:56px; border:3px solid var(--red); border-radius:0 50% 50% 50%; rotate:45deg; overflow:hidden; background:#fff; }
+.blood-drop i { position:absolute; inset:-30%; rotate:-45deg; }
+.blood-drop i::after { content:""; position:absolute; inset:0; background:var(--red); animation:fill 1.6s ease-in-out infinite alternate; }
+@keyframes fill { from { transform:translateY(85%); } to { transform:translateY(20%); } }
+.lost { display:grid; justify-items:center; gap:1rem; text-align:center; }
+.lost-code { display:flex; align-items:center; gap:1.5rem; font-size:clamp(5rem,20vw,10rem); font-weight:800; line-height:1; color:var(--ink); }
+.lost-code .blood-drop { width:clamp(64px,14vw,110px); height:clamp(64px,14vw,110px); }
+.pulse { width:min(100%,400px); fill:none; stroke:var(--red); stroke-width:3; }
+.pulse path { stroke-dasharray:600; animation:beat 2.4s linear infinite; }
+@keyframes beat { from { stroke-dashoffset:600; } to { stroke-dashoffset:-600; } }
+@media (prefers-reduced-motion:reduce) { .blood-drop i::after, .pulse path { animation:none; } }

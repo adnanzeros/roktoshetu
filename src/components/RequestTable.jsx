@@ -1,4 +1,5 @@
 "use client";
+import BloodLoader from "@/components/BloodLoader";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api, authClient } from "@/lib/client";
@@ -8,7 +9,7 @@ export default function RequestTable({ scope = "mine", recent }) {
   const load = useCallback(() => api(`/requests/${scope}?page=${page}&status=${status}`).then(setData).catch((e) => setErr(e.message)), [scope, page, status]);
   useEffect(() => { load(); }, [load]);
   if (err) return <p className="text-error">{err}</p>;
-  if (!data) return <p>Loading...</p>;
+  if (!data) return <BloodLoader />;
   if (recent && !data.items.length) return null;
   const change = async (id, s) => { try { await api(`/requests/${id}/status`, "PATCH", { status: s }); load(); } catch (e) { alert(e.message); } };
   const volunteer = scope === "all" && user?.role === "volunteer";

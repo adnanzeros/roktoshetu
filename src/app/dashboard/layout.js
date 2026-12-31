@@ -1,4 +1,5 @@
 "use client";
+import BloodLoader from "@/components/BloodLoader";
 import Link from "next/link";
 import Language from "@/components/Language";
 import { useEffect, useState } from "react";
@@ -9,7 +10,7 @@ export default function Dash({ children }) {
   const [open, setOpen] = useState(false);
   useEffect(() => { if (!isPending && !data) router.replace("/login"); }, [isPending, data, router]);
   useEffect(() => setOpen(false), [path]);
-  if (!data) return <p className="wrap">Loading...</p>;
+  if (!data) return <BloodLoader />;
   const role = data.user.role;
   const links = [["", "Home"], ["/profile", "Profile"], ["/my-donation-requests", "My requests"], ["/create-donation-request", "Create request"],
     ...(role === "admin" ? [["/all-users", "All users"]] : []), ...(role !== "donor" ? [["/all-blood-donation-request", "All requests"]] : [])];
