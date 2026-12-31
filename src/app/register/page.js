@@ -27,7 +27,7 @@ export default function Register() {
       <input name="email" type="email" className="input" placeholder="Email" required />
       <input name="phone" type="tel" className="input full" placeholder="Phone number" pattern="01[3-9][0-9]{8}" title="01XXXXXXXXX" required />
       <Fields />
-      <input name="password" type="password" minLength={6} className="input" placeholder="Password" required />
+      <input name="password" type="password" minLength={8} className="input" placeholder="Password" required />
       <input name="confirm" type="password" className="input" placeholder="Confirm password" required />
       <label className="full flex gap-2 items-center"><input type="checkbox" name="sharePhone" value="yes" className="checkbox" /><span>Show my number to anyone who needs blood</span></label>
       {err && <p role="alert" className="alert alert-error full">{err}</p>}
