@@ -13,7 +13,7 @@ export const auth = betterAuth({
   baseURL,
   trustedOrigins: [site, "http://localhost:3000"],
   database: mongodbAdapter(db),
-  emailAndPassword: { enabled: true },
+  emailAndPassword: { enabled: true, minPasswordLength: 6 },
   user: {
     additionalFields: {
       phone: { type: "string", required: false },
