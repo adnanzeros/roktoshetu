@@ -156,3 +156,7 @@ main.wrap:has(> form.form) > form.form { max-width:none; box-shadow:0 30px 60px 
 .content .overflow-x-auto { border:1px solid var(--line); border-radius:16px; }
 @media (max-width:990px) { .side { position:static; height:auto; } }
 @media (max-width:640px) { .content > .form, .content > form { grid-template-columns:1fr; padding:1.25rem; } }
+
+/* keep footer at the bottom on short pages */
+body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+body > .foot { margin-top:auto; }
