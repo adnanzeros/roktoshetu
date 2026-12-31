@@ -1,0 +1,17 @@
+import { betterAuth } from "better-auth";
+import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { jwt } from "better-auth/plugins";
+import { MongoClient } from "mongodb";
+if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI missing in client/.env.local");
+const db = new MongoClient(process.env.MONGODB_URI).db("roktosetu");
+const str = { type: "string", required: true };
+export const auth = betterAuth({
+  database: mongodbAdapter(db),
+  emailAndPassword: { enabled: true },
+  user: { additionalFields: {
+    phone: { type: "string", required: false }, sharePhone: { type: "string", required: false }, bloodGroup: str, district: str, upazila: str,
+    role: { type: "string", defaultValue: "donor", input: false },
+    status: { type: "string", defaultValue: "active", input: false },
+  } },
+  plugins: [jwt()],
+});
